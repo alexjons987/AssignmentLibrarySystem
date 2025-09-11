@@ -57,7 +57,9 @@ public class Main {
             System.out.println("5. Show borrowed books");
             System.out.println("6. Register new user");
             System.out.println("7. Show all registered users");
-            System.out.println("9. Show library statistics");
+            System.out.println("8. Search user");
+            System.out.println("9. Search book");
+            System.out.println("10. Show library statistics");
             System.out.println("0. Exit");
             int choice = scanner.nextInt();
             scanner.nextLine(); // Takes care of trailing newline form nextInt()
@@ -66,7 +68,7 @@ public class Main {
                 break;
 
             boolean success;
-            String title, author, isbn, borrowerName, borrowedISBN, name, phoneNumber;
+            String title, author, isbn, borrowerName, borrowedISBN, name, phoneNumber, search;
 
             switch (choice) {
                 case 1: // Show all books
@@ -80,7 +82,7 @@ public class Main {
                     System.out.print("ISBN: ");
                     isbn = scanner.nextLine();
                     addBook(libBookTitles, libBookAuthors, libBookISBNs, title, author, isbn);
-                    libBookAvailable.add(true); // Newly added book is available
+                    libBookAvailable.add(true); // Newly added book is always available
                     break;
                 case 3: // Borrow book
                     System.out.print("Your name: ");
@@ -132,7 +134,17 @@ public class Main {
                 case 7: // Show all registered users
                     displayAllUsers(registeredUserNames, registeredUserPhoneNumbers);
                     break;
-                case 9: // Show statistics
+                case 8: // Search user
+                    System.out.print("Search user: ");
+                    search = scanner.nextLine();
+                    searchUser(registeredUserNames, search);
+                    break;
+                case 9: // Search book
+                    System.out.print("Search book: ");
+                    search = scanner.nextLine();
+                    searchBook(libBookTitles,libBookAuthors, search);
+                    break;
+                case 10: // Show statistics
                     displayLibraryStatistics(libBookTitles, libBookAvailable, registeredUserNames);
                     break;
                 // TODO: Add more menu options (optional)
@@ -165,12 +177,11 @@ public class Main {
             System.out.printf("%d. %s - %s (%s)\n", i + 1, titles.get(i), authors.get(i), bookISBNs.get(i));
     }
 
-    public static int searchBook(ArrayList<String> titles, ArrayList<String> authors, String searchTerm) {
+    public static void searchBook(ArrayList<String> titles, ArrayList<String> authors, String searchTerm) {
+        System.out.printf("Book(s) and author(s) matching search term \"%s\":\n", searchTerm);
         for (int i = 0; i < titles.size(); i++)
-            if (titles.get(i).equals(searchTerm) || authors.get(i).equals(searchTerm))
-                return i;
-
-        return -1;
+            if (titles.get(i).contains(searchTerm) || authors.get(i).contains(searchTerm))
+                System.out.printf("%s by %s\n", titles.get(i), authors.get(i));
     }
 
     // Lånesystem
@@ -237,12 +248,11 @@ public class Main {
             System.out.printf("%s - %s\n", userNames.get(i), phoneNumbers.get(i));
     }
 
-    public static int searchUser(ArrayList<String> userNames, String search) {
+    public static void searchUser(ArrayList<String> userNames, String search) {
+        System.out.printf("User(s) matching search term \"%s\":\n", search);
         for (int i = 0; i < userNames.size(); i++)
-            if (userNames.get(i).equals(search))
-                return i;
-
-        return -1;
+            if (userNames.get(i).contains(search))
+                System.out.printf("%s\n", userNames.get(i));
     }
 
     // Enkla Rapporter
@@ -267,20 +277,20 @@ public class Main {
             ArrayList<Boolean> available,
             ArrayList<String> userNames
     ) {
-        System.out.println("Books in registry:");
+        System.out.println("\nBooks in registry:");
         for (int i = 0; i < titles.size(); i++) {
             boolean bookAvailable = available.get(i);
             if (bookAvailable)
                 System.out.printf("%d. %s (Available)\n", i + 1, titles.get(i));
-            else if (!bookAvailable)
+            else
                 System.out.printf("%d. %s (Borrowed)\n", i + 1, titles.get(i));
         }
         System.out.printf(
-                "%d out of %d books available.\n",
+                "%d out of %d book(s) available.\n",
                 countAvailableBooks(available),
                 countAvailableBooks(available) + countBorrowedBooks(available)
         );
-        System.out.println("Registered users:");
+        System.out.println("\nRegistered users:");
         for (int i = 0; i < userNames.size(); i++)
             System.out.printf("%d. %s\n", i + 1, userNames.get(i));
     }

@@ -6,31 +6,31 @@ This repository is my own (solo) implementation of the assignment.
 ### Beskrivning
 Skapa ett bibliotekssystem där olika gruppmedlemmar ansvarar för olika moduler. Fokus på grundfunktionalitet som fungerar tillsammans.
 ### Gruppindelning
-#### Person 1 - Bokhantering (2-3 funktioner):
+#### Person 1 - Bokhantering (2-3 funktioner): ✅
 ```java
 public static void addBook(ArrayList<String> titles, ArrayList<String> authors, ArrayList<String> isbn, String title, String author, String isbnNumber);
 public static void displayAllBooks(ArrayList<String> titles, ArrayList<String> authors, ArrayList<String> isbn);
 public static int searchBook(ArrayList<String> titles, ArrayList<String> authors, String searchTerm);
 ```
-#### Person 2 - Lånesystem (3 funktioner):
+#### Person 2 - Lånesystem (3 funktioner): ✅
 ```java
 public static boolean borrowBook(ArrayList<String> bookISBNs, ArrayList<Boolean> available, ArrayList<String> borrowers, ArrayList<String> borrowedBooks, int bookIndex, String borrowerName);
 public static boolean returnBook(ArrayList<String> bookISBNs, ArrayList<Boolean> available, ArrayList<String> borrowers, ArrayList<String> borrowedBooks, String isbnNumber);
 public static void displayBorrowedBooks(ArrayList<String> borrowers, ArrayList<String> borrowedBooks);
 ```
-#### Person 3 - Användarhantering (3 funktioner):
+#### Person 3 - Användarhantering (3 funktioner): ✅
 ```java
 public static void registerUser(ArrayList<String> userNames, ArrayList<String> phoneNumbers, String name, String phoneNumber);
 public static void displayAllUsers(ArrayList<String> userNames, ArrayList<String> phoneNumbers);
 public static int searchUser(ArrayList<String> userNames, String name);
 ```
-#### Person 4 - Enkla Rapporter (3 funktioner):
+#### Person 4 - Enkla Rapporter (3 funktioner): ✅
 ```java
 public static int countAvailableBooks(ArrayList<Boolean> available);
 public static int countBorrowedBooks(ArrayList<Boolean> available);
 public static void displayLibraryStatistics(ArrayList<String> titles, ArrayList<Boolean> available, ArrayList<String> userNames);
 ```
-#### Person 5 - Meny och Integration (2-3 funktioner):
+#### Person 5 - Meny och Integration (2-3 funktioner): ❌
 ```java
 public static void displayMainMenu();
 public static void displayBookMenu();
@@ -148,7 +148,7 @@ Kan låna en bok ✓
 Kan återlämna en bok ✓
 Fungerande meny ✓
 ### Om ni har tid över
-* Förbättra sökfunktionen
+* Förbättra sökfunktionen ✅
 * Lägg till fler rapporter
 * Validering av ISBN-format
 * Bättre felhantering
