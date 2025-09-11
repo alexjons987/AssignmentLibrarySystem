@@ -85,8 +85,18 @@ public class Main {
                 case 3: // Borrow book
                     System.out.print("Your name: ");
                     borrowerName = scanner.nextLine();
+                    if (!registeredUserNames.contains(borrowerName)) {
+                        System.out.println("Please register as a user before borrowing!");
+                        break;
+                    }
+
                     System.out.print("ISBN: ");
                     borrowedISBN = scanner.nextLine();
+                    if (!libBookISBNs.contains(borrowedISBN)) {
+                        System.out.printf("No book with ISBN: %s exists.", borrowedISBN);
+                        break;
+                    }
+
                     success = borrowBook(
                             libBookISBNs,
                             libBookAvailable,
@@ -172,7 +182,6 @@ public class Main {
             int bookIndex,
             String borrowerName
     ) {
-        // TODO: Only registered users can borrow book, add handling
         if (!available.get(bookIndex)) // Cannot return a book that is unavailable
             return false;
         else {
@@ -190,7 +199,6 @@ public class Main {
             ArrayList<String> borrowedBooks, // isbn
             String isbnNumber
     ) {
-        // TODO: Only registered users can return book, add handling
         if (available.get(bookISBNs.indexOf(isbnNumber))) // Cannot return a book that is available
             return false;
         else {
