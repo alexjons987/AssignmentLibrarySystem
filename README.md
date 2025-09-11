@@ -1,7 +1,8 @@
 # Library Assignment (group assignment)
 This assignment was given as a group activity for ~2 hours.
 
-This repository is my own (solo) implementation of the assignment.
+This repository is my own (solo) implementation of the assignment. You can find the collaborated version
+[here](https://github.com/Jlindhub/Java-grouptasks/tree/main/Uppgifter/library_system).
 ## Bibliotekssystem (5 personer)
 ### Beskrivning
 Skapa ett bibliotekssystem där olika gruppmedlemmar ansvarar för olika moduler. Fokus på grundfunktionalitet som fungerar tillsammans.
