@@ -15,7 +15,7 @@ public static int searchBook(ArrayList<String> titles, ArrayList<String> authors
 #### Person 2 - Lånesystem (3 funktioner):
 ```java
 public static boolean borrowBook(ArrayList<String> bookISBNs, ArrayList<Boolean> available, ArrayList<String> borrowers, ArrayList<String> borrowedBooks, int bookIndex, String borrowerName);
-public static boolean returnBook(ArrayList<Boolean> available, ArrayList<String> borrowers, ArrayList<String> borrowedBooks, String isbnNumber);
+public static boolean returnBook(ArrayList<String> bookISBNs, ArrayList<Boolean> available, ArrayList<String> borrowers, ArrayList<String> borrowedBooks, String isbnNumber);
 public static void displayBorrowedBooks(ArrayList<String> borrowers, ArrayList<String> borrowedBooks);
 ```
 #### Person 3 - Användarhantering (3 funktioner):

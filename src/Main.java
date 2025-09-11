@@ -8,91 +8,148 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
 
         // Böcker (index motsvarar varandra)
-        ArrayList<String> bookTitles = new ArrayList<>();
-        ArrayList<String> bookAuthors = new ArrayList<>();
-        ArrayList<String> bookISBN = new ArrayList<>();
-        ArrayList<Boolean> bookAvailable = new ArrayList<>(); // true = tillgänglig
+        ArrayList<String> libBookTitles = new ArrayList<>();
+        ArrayList<String> libBookAuthors = new ArrayList<>();
+        ArrayList<String> libBookISBNs = new ArrayList<>();
+        ArrayList<Boolean> libBookAvailable = new ArrayList<>(); // true = available
 
         // Lån (index motsvarar varandra)
         ArrayList<String> borrowerNames = new ArrayList<>();
-        ArrayList<String> borrowedBooks = new ArrayList<>(); // ISBN för lånad bok
+        ArrayList<String> borrowedBooks = new ArrayList<>(); // ISBN for borrowed book
 
         // Användare (index motsvarar varandra)
-        ArrayList<String> userNames = new ArrayList<>();
-        ArrayList<String> phoneNumbers = new ArrayList<>();
+        ArrayList<String> registeredUserNames = new ArrayList<>();
+        ArrayList<String> registeredUserPhoneNumbers = new ArrayList<>();
 
         // Fördefinierade böcker
-        bookTitles.add("Harry Potter");
-        bookTitles.add("Sagan om ringen");
-        bookTitles.add("1984");
-        bookAuthors.add("J.K. Rowling");
-        bookAuthors.add("Tolkien");
-        bookAuthors.add("Orwell");
-        bookISBN.add("111");
-        bookISBN.add("222");
-        bookISBN.add("333");
-        bookAvailable.add(true);
-        bookAvailable.add(true);
-        bookAvailable.add(false); // 1984 är utlånad
+        libBookTitles.add("Harry Potter");
+        libBookAuthors.add("J.K. Rowling");
+        libBookISBNs.add("111");
+        libBookAvailable.add(true);
+
+        libBookTitles.add("Sagan om ringen");
+        libBookAuthors.add("Tolkien");
+        libBookISBNs.add("222");
+        libBookAvailable.add(true);
+
+        libBookTitles.add("1984");
+        libBookAuthors.add("Orwell");
+        libBookISBNs.add("333");
+        libBookAvailable.add(false); // 1984 is currently borrowed
 
         // Fördefinierade användare
-        userNames.add("Anna");
-        userNames.add("Erik");
-        phoneNumbers.add("070-1234567");
-        phoneNumbers.add("070-7654321");
+        registeredUserNames.add("Anna");
+        registeredUserPhoneNumbers.add("070-1234567");
+
+        registeredUserNames.add("Erik");
+        registeredUserPhoneNumbers.add("070-7654321");
 
         // Fördefinierat lån
         borrowerNames.add("Anna");
-        borrowedBooks.add("333"); // Anna har lånat 1984
+        borrowedBooks.add("333"); // Anna has borrowed "1984"
 
-
-        // Initiera listor och testdata här...
         while (true) {
-            System.out.println("\n=== BIBLIOTEKSSYSTEM ===");
-            System.out.println("1. Visa alla böcker");
-            System.out.println("2. Lägg till bok");
-            System.out.println("3. Låna bok");
-            System.out.println("4. Återlämna bok");
-            System.out.println("5. Visa statistik");
-            System.out.println("0. Avsluta");
+            System.out.println("\n=== LIBRARY SYSTEM ===");
+            System.out.println("1. Show all books");
+            System.out.println("2. Add book");
+            System.out.println("3. Borrow book");
+            System.out.println("4. Return book");
+            System.out.println("5. Show borrowed books");
+            System.out.println("6. Register new user");
+            System.out.println("7. Show all registered users");
+            System.out.println("9. Show library statistics");
+            System.out.println("0. Exit");
             int choice = scanner.nextInt();
-            scanner.nextLine(); // Rensa newline
+            scanner.nextLine(); // Takes care of trailing newline form nextInt()
 
             if (choice == 0)
                 break;
 
+            boolean success;
+            String title, author, isbn, borrowerName, borrowedISBN, name, phoneNumber;
+
             switch (choice) {
-                case 1:
-                    displayAllBooks(bookTitles, bookAuthors, bookISBN);
+                case 1: // Show all books
+                    displayAllBooks(libBookTitles, libBookAuthors, libBookISBNs);
                     break;
-                case 2:
+                case 2: // Add book
                     System.out.print("Titel: ");
-                    String title = scanner.nextLine();
-                    System.out.print("Författare: ");
-                    String author = scanner.nextLine();
+                    title = scanner.nextLine();
+                    System.out.print("Author: ");
+                    author = scanner.nextLine();
                     System.out.print("ISBN: ");
-                    String isbn = scanner.nextLine();
-                    addBook(bookTitles, bookAuthors, bookISBN, title, author, isbn);
+                    isbn = scanner.nextLine();
+                    addBook(libBookTitles, libBookAuthors, libBookISBNs, title, author, isbn);
+                    libBookAvailable.add(true); // Newly added book is available
                     break;
-                case 3:
+                case 3: // Borrow book
+                    System.out.print("Your name: ");
+                    borrowerName = scanner.nextLine();
+                    System.out.print("ISBN: ");
+                    borrowedISBN = scanner.nextLine();
+                    success = borrowBook(
+                            libBookISBNs,
+                            libBookAvailable,
+                            borrowerNames,
+                            borrowedBooks,
+                            libBookISBNs.indexOf(borrowedISBN),
+                            borrowerName
+                    );
+                    if (success)
+                        System.out.println("Book successfully borrowed!");
+                    else
+                        System.out.println("Error! Unable to borrow book!");
                     break;
-                case 4:
+                case 4: // Return book
+                    System.out.print("ISBN of book being returned: ");
+                    borrowedISBN = scanner.nextLine();
+                    success = returnBook(libBookISBNs, libBookAvailable, borrowerNames, borrowedBooks, borrowedISBN);
+                    if (success)
+                        System.out.println("Book successfully returned!");
+                    else
+                        System.out.println("Error! Unable to return book!");
                     break;
-                case 5:
+                case 5: // Show borrowed books
+                    displayBorrowedBooks(borrowerNames, borrowedBooks);
                     break;
+                case 6: // Register new user
+                    System.out.print("Your name: ");
+                    name = scanner.nextLine();
+                    System.out.print("Your phone number: ");
+                    phoneNumber = scanner.nextLine();
+                    registerUser(registeredUserNames, registeredUserPhoneNumbers, name, phoneNumber);
+                    break;
+                case 7: // Show all registered users
+                    displayAllUsers(registeredUserNames, registeredUserPhoneNumbers);
+                    break;
+                case 9: // Show statistics
+                    displayLibraryStatistics(libBookTitles, libBookAvailable, registeredUserNames);
+                    break;
+                // TODO: Add more menu options (optional)
             }
         }
     }
 
     // Bokhantering
-    public static void addBook(ArrayList<String> titles, ArrayList<String> authors, ArrayList<String> bookISBNs, String title, String author, String isbnNumber) {
+    public static void addBook(
+            ArrayList<String> titles,
+            ArrayList<String> authors,
+            ArrayList<String> bookISBNs,
+            String title,
+            String author,
+            String isbnNumber
+    ) {
         titles.add(title);
         authors.add(author);
         bookISBNs.add(isbnNumber);
         System.out.printf("Added %s - %s (%s)\n", title, author, isbnNumber);
     }
 
-    public static void displayAllBooks(ArrayList<String> titles, ArrayList<String> authors, ArrayList<String> bookISBNs) {
+    public static void displayAllBooks(
+            ArrayList<String> titles,
+            ArrayList<String> authors,
+            ArrayList<String> bookISBNs
+    ) {
         System.out.println("All registered books:");
         for (int i = 0; i < titles.size(); i++)
             System.out.printf("%d. %s - %s (%s)\n", i + 1, titles.get(i), authors.get(i), bookISBNs.get(i));
@@ -107,16 +164,48 @@ public class Main {
     }
 
     // Lånesystem
-    public static boolean borrowBook(ArrayList<String> bookISBNs, ArrayList<Boolean> available, ArrayList<String> borrowers, ArrayList<String> borrowedBooks, int bookIndex, String borrowerName) {
-
+    public static boolean borrowBook(
+            ArrayList<String> bookISBNs,
+            ArrayList<Boolean> available,
+            ArrayList<String> borrowers,
+            ArrayList<String> borrowedBooks,
+            int bookIndex,
+            String borrowerName
+    ) {
+        // TODO: Only registered users can borrow book, add handling
+        if (!available.get(bookIndex)) // Cannot return a book that is unavailable
+            return false;
+        else {
+            borrowers.add(borrowerName);
+            borrowedBooks.add(bookISBNs.get(bookIndex));
+            available.set(bookIndex, false);
+            return true;
+        }
     }
 
-    public static boolean returnBook(ArrayList<Boolean> available, ArrayList<String> borrowers, ArrayList<String> borrowedBooks, String isbnNumber) {
-
+    public static boolean returnBook(
+            ArrayList<String> bookISBNs,
+            ArrayList<Boolean> available,
+            ArrayList<String> borrowers, // name
+            ArrayList<String> borrowedBooks, // isbn
+            String isbnNumber
+    ) {
+        // TODO: Only registered users can return book, add handling
+        if (available.get(bookISBNs.indexOf(isbnNumber))) // Cannot return a book that is available
+            return false;
+        else {
+            int borrowerIndex = borrowedBooks.indexOf(isbnNumber);
+            borrowers.remove(borrowerIndex);
+            borrowedBooks.remove(borrowerIndex);
+            available.set(bookISBNs.indexOf(isbnNumber), true);
+            return true;
+        }
     }
 
     public static void displayBorrowedBooks(ArrayList<String> borrowers, ArrayList<String> borrowedBooks) {
-
+        for (int i = 0; i < borrowedBooks.size(); i++) {
+            System.out.printf("Book with ISBN: %s is borrowed by %s\n", borrowedBooks.get(i), borrowers.get(i));
+        }
     }
 
     // Användarhantering
@@ -126,6 +215,10 @@ public class Main {
             String newUserName,
             String newUserPhoneNumber
     ) {
+        if (userNames.contains(newUserName)) {
+            System.out.printf("Error! %s is already registered!", newUserName);
+            return;
+        }
         userNames.add(newUserName);
         phoneNumbers.add(newUserPhoneNumber);
         System.out.printf("Registered new user as %s (%s)!", newUserName, newUserPhoneNumber);
@@ -133,7 +226,7 @@ public class Main {
 
     public static void displayAllUsers(ArrayList<String> userNames, ArrayList<String> phoneNumbers) {
         for (int i = 0; i < userNames.size(); i++)
-            System.out.printf("%s - %s", userNames.get(i), phoneNumbers.get(i));
+            System.out.printf("%s - %s\n", userNames.get(i), phoneNumbers.get(i));
     }
 
     public static int searchUser(ArrayList<String> userNames, String search) {
@@ -146,15 +239,42 @@ public class Main {
 
     // Enkla Rapporter
     public static int countAvailableBooks(ArrayList<Boolean> available) {
-
+        int availableBooksCount = 0;
+        for (boolean b : available)
+            if (b)
+                availableBooksCount++;
+        return availableBooksCount;
     }
 
     public static int countBorrowedBooks(ArrayList<Boolean> available) {
-
+        int borrowedBooksCount = 0;
+        for (boolean b : available)
+            if (!b)
+                borrowedBooksCount++;
+        return borrowedBooksCount;
     }
 
-    public static void displayLibraryStatistics(ArrayList<String> titles, ArrayList<Boolean> available, ArrayList<String> userNames) {
-
+    public static void displayLibraryStatistics(
+            ArrayList<String> titles,
+            ArrayList<Boolean> available,
+            ArrayList<String> userNames
+    ) {
+        System.out.println("Books in registry:");
+        for (int i = 0; i < titles.size(); i++) {
+            boolean bookAvailable = available.get(i);
+            if (bookAvailable)
+                System.out.printf("%d. %s (Available)\n", i + 1, titles.get(i));
+            else if (!bookAvailable)
+                System.out.printf("%d. %s (Borrowed)\n", i + 1, titles.get(i));
+        }
+        System.out.printf(
+                "%d out of %d books available.\n",
+                countAvailableBooks(available),
+                countAvailableBooks(available) + countBorrowedBooks(available)
+        );
+        System.out.println("Registered users:");
+        for (int i = 0; i < userNames.size(); i++)
+            System.out.printf("%d. %s\n", i + 1, userNames.get(i));
     }
 
     // Meny och Integration
